@@ -1,0 +1,8 @@
+name = "trendzmaster"
+pages_build_output_dir = "./out"
+compatibility_date = "2026-12-14"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "trendzmaster-db"
+database_id = "7416c6d5-cd31-4429-a664-e946ad7e5516"

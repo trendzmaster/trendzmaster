@@ -1,7 +1,7 @@
 const types=["movie","drama","series","news"],names={movie:"Movies",drama:"Dramas",series:"Web Series",news:"News"};
 const j=(x,s=200,h={})=>new Response(JSON.stringify(x),{status:s,headers:{"content-type":"application/json","cache-control":"no-store",...h}});
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_");
-async function hashPassword(p,s){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);return b64(await crypto.subtle.deriveBits({name:"PBKDF2",salt:s,iterations:180000,hash:"SHA-256"},k,256))}
+async function hashPassword(p,s){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);return b64(await crypto.subtle.deriveBits({name:"PBKDF2",salt:s,iterations:100000,hash:"SHA-256"},k,256))}
 async function sha(v){return b64(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)))}
 async function ok(r,e){const t=(r.headers.get("cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("tm_session="))?.slice(11);if(!t)return false;const row=await e.DB.prepare("SELECT token_hash FROM admin_sessions WHERE token_hash=? AND expires_at>?").bind(await sha(t),Date.now()).first();return !!row}
 const ck=(v,a)=>"tm_session="+v+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+a;
